@@ -33,4 +33,4 @@ That is `sudo -n /usr/local/sbin/portal-deploy` (restart `portal.service` + migr
 
 Verify: `GET http://127.0.0.1:3000/agent/v1/jobs` → **401**.
 
-Do **not** `su ubuntu`, do **not** use `DEPLOY_SUDO_PASSWORD`, and do **not** put passwords in git.
+Do **not** `su` to another user, pipe a sudo password, or put passwords in git. One-time sudoers install is `sudo ./scripts/install-portal-sudo.sh` from a root-capable login; routine deploys stay on `sudo -n`.

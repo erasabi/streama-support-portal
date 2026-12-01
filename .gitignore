@@ -204,9 +204,6 @@ typings/
 .env.test
 .env*.local
 
-# Host sudo password for VM deploys (Cursor agents run as catalog.ssh_user)
-.cursor/deploy.secret
-
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 .parcel-cache
