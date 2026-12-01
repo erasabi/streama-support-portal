@@ -216,11 +216,23 @@ function isStreamaRegistrationFailure(detail) {
  * pending_approval by an overlapping sortify post. Download/encode failures
  * are not this error and still advance to failed.
  */
+function isDownloadStallError(detail) {
+	return /download stalled/i.test(detailErrorText(detail))
+}
+
 function shouldPreserveLibraryStage(request, stage, stageDetail) {
 	if (stage !== TERMINAL_FAILED || !request) return false
-	if (!isStreamaRegistrationFailure(stageDetail)) return false
-	if (request.highlightedAt) return true
-	return request.pipelineStage === "available"
+	if (isStreamaRegistrationFailure(stageDetail)) {
+		if (request.highlightedAt) return true
+		return request.pipelineStage === "available"
+	}
+	// Incremental TV: one stalled leftover torrent must not un-succeed
+	// episodes Sortify already registered.
+	if (isDownloadStallError(stageDetail)) {
+		if (request.highlightedAt) return true
+		if (SORTIFY_COMPLETION_STAGES.has(request.pipelineStage)) return true
+	}
+	return false
 }
 
 /**
@@ -307,5 +319,6 @@ module.exports = {
 	completionStageForRequest,
 	isStreamaRegistrationFailure,
 	shouldPreserveLibraryStage,
+	isDownloadStallError,
 	acceptStreamaBinding,
 }

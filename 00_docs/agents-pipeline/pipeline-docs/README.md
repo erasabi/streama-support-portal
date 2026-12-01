@@ -9,6 +9,7 @@ Documentation for the ElanFlix media server and CLI tools.
 | **sortify** | Interactive sorting from `00_TO-SORT` to storage | [sortify/README.md](sortify/README.md) |
 | **sortify-agent** | Automated sortify (1-min checker + planner) | [agents/sortify-agent/docs/README.md](../agents/sortify-agent/docs/README.md) |
 | **showify** | Report TV shows missing available seasons | [showify/README.md](showify/README.md) |
+| **storage reorg** | Move completed series off a full library volume | [../../storage-reorg.md](../../storage-reorg.md) |
 | **streama-probe** | Test Streama local-file match/add API (standalone, not in pipeline) | below |
 | **Support Portal** | Request tracking from PRE-SORT through Streama to Available | [stream-support-portal-app/overview.md](stream-support-portal-app/overview.md) |
 | **cursor-worker** | Cursor My Machines worker for private-network automations | [cursor-worker.md](cursor-worker.md) |

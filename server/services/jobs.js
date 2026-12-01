@@ -355,8 +355,8 @@ async function applyStageToRequest(requestId, stage, stageDetail) {
 	}
 	if (
 		stage === "failed" &&
-		request.pipelineStage === "available" &&
-		request.streamaMediaId
+		(request.pipelineStage === "available" || request.highlightedAt) &&
+		(request.streamaMediaId || request.highlightedAt)
 	) {
 		if (stageDetail !== undefined) {
 			await request.update({ pipelineStageDetail: stageDetail || null })

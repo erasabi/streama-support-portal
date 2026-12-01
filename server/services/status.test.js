@@ -456,10 +456,20 @@ describe("registration failure must not un-succeed a library title", () => {
 		).toBe(true)
 	})
 
-	test("a download failure still fails", () => {
+	test("a download stall does not un-succeed a library title", () => {
 		expect(
 			status.shouldPreserveLibraryStage(
 				{ highlightedAt: "2026-10-05T20:52:36Z", pipelineStage: "available" },
+				"failed",
+				{ detail: { error: "download stalled (no progress)" } }
+			)
+		).toBe(true)
+	})
+
+	test("a download stall still fails while the request is only downloading", () => {
+		expect(
+			status.shouldPreserveLibraryStage(
+				{ pipelineStage: "downloading" },
 				"failed",
 				{ detail: { error: "download stalled (no progress)" } }
 			)
